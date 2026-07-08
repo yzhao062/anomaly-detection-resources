@@ -243,6 +243,8 @@ ELKI is an open source (AGPLv3) data mining software written in Java. The focus 
 
 [**Python**] `NAB: The Numenta Anomaly Benchmark <https://github.com/numenta/NAB>`_\ : NAB is a novel benchmark for evaluating algorithms for anomaly detection in streaming, real-time applications.
 
+[**Python**] `telemeval <https://github.com/rosscyking1115/telemeval>`_\ : telemeval is an evaluation-only library for time-series and spacecraft-telemetry anomaly detection: event-wise F-beta, affiliation-based precision/recall (the canonical KDD-2022 reference implementation, maintained), ADTQC detection-timing, and channel/subsystem-aware scoring, behind an input contract that guards against train/test-window leakage.
+
 [**Python**] `CueObserve <https://github.com/cuebook/CueObserve>`_\ : Anomaly detection on SQL data warehouses and databases.
 
 [**Python**] `Chaos Genius <https://github.com/chaos-genius/chaos_genius>`_\ : ML powered analytics engine for outlier/anomaly detection and root cause analysis.
