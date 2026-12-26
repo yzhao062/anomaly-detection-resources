@@ -36,3 +36,19 @@ htmlcov/
 # OS files
 .DS_Store
 Thumbs.db
+
+# anywhere-agents bootstrap output (regenerated on each run; not part of this list)
+.agent-config/
+.agents/
+.claude/*
+!.claude/commands/
+.claude/commands/*
+!.claude/commands/resource-refresh.md
+agent-config.local.yaml
+/AGENTS.md
+/CLAUDE.md
+/agents/codex.md
+todo/*
+!todo/README.md
+Review-*.md
+PLAN-*.md
