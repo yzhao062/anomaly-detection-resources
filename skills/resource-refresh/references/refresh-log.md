@@ -27,7 +27,9 @@ video was added.
 | GAD in the Wild (arXiv 2605.07133), In a Streaming World (arXiv 2609.39215) | No confirmed venue yet |
 | Feature selection, interactive detection | No qualifying new paper found |
 
-**Reader suggestions:** issue #19 was added. Issues #10 (core router book), #11 (contingency tables), and #14
-(UIUC slides) have not been reviewed.
+**Reader suggestions:** issues #14 (UIUC lecture) and #19 (time series review) were added. Issue #10 (core router
+book) covers a single application and issue #11 (contingency tables, R package archived on CRAN) is too specific for this
+list. For pull request #54 (telemeval), we found no independent use or peer-reviewed paper. TimeEval was added after
+pull request #53 named it.
 
 **Links:** 39 links refused the script and are unconfirmed.

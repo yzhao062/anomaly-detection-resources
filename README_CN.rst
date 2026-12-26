@@ -223,6 +223,8 @@ Explainable and Fine-Grained Safeguarding of LLM Multi-Agent Systems via Bi-Leve
 
 [**Python**] `NAB: The Numenta Anomaly Benchmark <https://github.com/numenta/NAB>`_：面向流式、实时场景的异常检测算法评测基准。
 
+[**Python**] `TimeEval <https://github.com/TimeEval/TimeEval>`_：时间序列异常检测算法的评测工具，配套的 700 多个基准数据集需另行下载。
+
 [**Python**] `CueObserve <https://github.com/cuebook/CueObserve>`_：面向 SQL 数据仓库和数据库的异常检测。
 
 [**Python**] `Chaos Genius <https://github.com/chaos-genius/chaos_genius>`_：基于机器学习的异常检测与根因分析引擎。该仓库已归档。
@@ -363,6 +365,9 @@ by Jiawei Han and Micheline Kamber and Jian Pei: Chapter 12 discusses outlier de
 **Stanford Data Mining for Cyber Security** also covers part of anomaly detection techniques\ :
 `[See Video] <http://web.stanford.edu/class/cs259d/>`_
 
+**UIUC CS 598MCC Network Security（2013 年春季）包含 Anupam Das 主讲的一讲异常检测入门，部分内容参考了 Chandola 等人的综述**：
+`[See Website] <https://caesar.web.engr.illinois.edu/courses/CS598.S13/syllabus.html>`_, `[See Slides] <https://caesar.web.engr.illinois.edu/courses/CS598.S13/slides/anupam_anomalydt.ppt>`_
+
 
 ----
 
@@ -417,7 +422,7 @@ A survey of outlier detection methodologies                                     
 4.2. 关键算法
 ^^^^^^^^^^^^^
 
-All these algorithms are available in `Python Outlier Detection (PyOD) <https://github.com/yzhao062/pyod>`_.
+`Python Outlier Detection (PyOD) <https://github.com/yzhao062/pyod>`_ 实现了这些算法，其中 AutoEncoder Ensemble 对应的是单个自编码器。
 
 ====================  =================================================================================================  =================================  =====  ===========================  ==============================================================================================================================================================================================
 Abbreviation          Paper Title                                                                                        Venue                              Year   Ref                          Materials

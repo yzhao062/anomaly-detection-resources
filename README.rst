@@ -225,6 +225,8 @@ ELKI is an open source (AGPLv3) data mining software written in Java. The focus 
 
 [**Python**] `NAB: The Numenta Anomaly Benchmark <https://github.com/numenta/NAB>`_\ : NAB is a novel benchmark for evaluating algorithms for anomaly detection in streaming, real-time applications.
 
+[**Python**] `TimeEval <https://github.com/TimeEval/TimeEval>`_\ : An evaluation tool for time series anomaly detection algorithms. Its collection of more than 700 benchmark datasets is a separate download.
+
 [**Python**] `CueObserve <https://github.com/cuebook/CueObserve>`_\ : Anomaly detection on SQL data warehouses and databases.
 
 [**Python**] `Chaos Genius <https://github.com/chaos-genius/chaos_genius>`_\ : ML powered analytics engine for outlier/anomaly detection and root cause analysis. The repository is archived.
@@ -365,6 +367,9 @@ by Jiawei Han and Micheline Kamber and Jian Pei: Chapter 12 discusses outlier de
 **Stanford Data Mining for Cyber Security** also covers part of anomaly detection techniques\ :
 `[See Video] <http://web.stanford.edu/class/cs259d/>`_
 
+**UIUC CS 598MCC Network Security (Spring 2013)** includes an introductory anomaly detection lecture by Anupam Das that draws on the survey by Chandola et al.\ :
+`[See Website] <https://caesar.web.engr.illinois.edu/courses/CS598.S13/syllabus.html>`_, `[See Slides] <https://caesar.web.engr.illinois.edu/courses/CS598.S13/slides/anupam_anomalydt.ppt>`_
+
 
 ----
 
@@ -419,7 +424,7 @@ A survey of outlier detection methodologies                                     
 4.2. Key Algorithms
 ^^^^^^^^^^^^^^^^^^^
 
-All these algorithms are available in `Python Outlier Detection (PyOD) <https://github.com/yzhao062/pyod>`_.
+`Python Outlier Detection (PyOD) <https://github.com/yzhao062/pyod>`_ implements these algorithms, with a single autoencoder in place of the autoencoder ensemble.
 
 ====================  =================================================================================================  =================================  =====  ===========================  ==============================================================================================================================================================================================
 Abbreviation          Paper Title                                                                                        Venue                              Year   Ref                          Materials
