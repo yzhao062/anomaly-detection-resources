@@ -37,6 +37,10 @@ and `check`.
 
 ## Full refresh
 
+Run it every few months; the refresh log has the last date. When only the links need a check, do step 3 and repair
+what it finds. A scheduled GitHub Actions job does not fit here, because GitHub disables schedules in a public
+repository after 60 days without activity.
+
 1. **Set the window.** Read the newest entry of the refresh log, which is the first one. Work on a branch. Run
    `readme_tool.py check` and fix structural problems first.
 2. **Collect local leads.** Read open issues and pull requests for suggested resources; treat them as leads to
