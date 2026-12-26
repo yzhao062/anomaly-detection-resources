@@ -8,11 +8,12 @@ Features:
 2. Removes common trailing punctuation from RST/Markdown contexts.
 3. Uses retries and a browser-like User-Agent.
 4. Falls back from HEAD to GET for servers that reject HEAD.
-5. Checks links concurrently and prints a final summary.
+5. Separates dead links from hosts that refuse scripts (403, 503 and similar).
+6. Checks links concurrently and prints a final summary.
 
 Usage:
     python url_checker.py
-    python url_checker.py --file README_CN.rst --timeout 8 --workers 20
+    python url_checker.py --file README_CN.rst --timeout 30 --workers 20
 """
 
 from __future__ import annotations
@@ -29,15 +30,17 @@ from requests import Session
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
 
-TRAILING_PUNCT = set('`">),.;:_]')
-DEFAULT_TIMEOUT = 8
+TRAILING_PUNCT = set('`"><),.;:_]\\')
+# Publishers and hosts answer scripts with these codes even when the page is live.
+BLOCKED_STATUS = (401, 403, 405, 406, 429, 503, 999)
+DEFAULT_TIMEOUT = 20
 DEFAULT_WORKERS = 16
 
 
 @dataclass(frozen=True)
 class CheckResult:
     url: str
-    ok: bool
+    state: str  # "ok", "blocked" (needs a browser check) or "dead"
     status_code: int | None
     method: str
     detail: str
@@ -84,8 +87,8 @@ def clean_url(raw_url: str) -> str:
 
 
 def extract_urls(content: str) -> list[str]:
-    # Match until whitespace; cleanup handles RST trailing characters.
-    raw_urls = re.findall(r"https?://\S+", content)
+    # RST link targets sit in <...>; stop there so "`_\\" never joins the URL.
+    raw_urls = re.findall(r"https?://[^\s<>`]+", content)
     cleaned = set()
     for raw_url in raw_urls:
         normalized = clean_url(raw_url)
@@ -120,34 +123,24 @@ def build_session() -> Session:
     return session
 
 
-def should_fallback_to_get(status_code: int) -> bool:
-    return status_code in (403, 405, 406, 429, 500, 501, 502, 503)
-
-
 def check_one_url(url: str, timeout: int) -> CheckResult:
     session = build_session()
     try:
         head_resp = session.head(url, allow_redirects=True, timeout=timeout)
         if head_resp.status_code < 400:
-            return CheckResult(url, True, head_resp.status_code, "HEAD", "OK")
+            return CheckResult(url, "ok", head_resp.status_code, "HEAD", "OK")
 
-        if should_fallback_to_get(head_resp.status_code):
-            get_resp = session.get(url, allow_redirects=True, timeout=timeout, stream=True)
-            # Avoid downloading full body.
-            get_resp.close()
-            if get_resp.status_code < 400:
-                return CheckResult(url, True, get_resp.status_code, "GET", "OK (fallback)")
-            return CheckResult(
-                url,
-                False,
-                get_resp.status_code,
-                "GET",
-                f"Fallback failed after HEAD {head_resp.status_code}",
-            )
-
-        return CheckResult(url, False, head_resp.status_code, "HEAD", "HTTP error")
+        # Avoid downloading the full body.
+        get_resp = session.get(url, allow_redirects=True, timeout=timeout, stream=True)
+        get_resp.close()
+        code = get_resp.status_code
+        if code < 400:
+            return CheckResult(url, "ok", code, "GET", "OK (fallback)")
+        if code in BLOCKED_STATUS:
+            return CheckResult(url, "blocked", code, "GET", "Refused a script; open in a browser")
+        return CheckResult(url, "dead", code, "GET", f"HTTP error after HEAD {head_resp.status_code}")
     except requests.RequestException as exc:
-        return CheckResult(url, False, None, "HEAD/GET", f"RequestException: {exc}")
+        return CheckResult(url, "dead", None, "HEAD/GET", f"RequestException: {exc}")
     finally:
         session.close()
 
@@ -178,21 +171,21 @@ def main() -> int:
     print(f"Found {len(urls)} unique URLs in {args.file}. Checking...")
     results = check_all(urls, timeout=args.timeout, workers=max(1, args.workers))
 
-    ok_count = 0
-    fail_count = 0
+    counts = {"ok": 0, "blocked": 0, "dead": 0}
     for result in results:
-        if result.ok:
-            ok_count += 1
-            if args.show_ok:
-                print(f"[OK]   {result.url} [{result.method} {result.status_code}]")
+        counts[result.state] += 1
+        if result.state == "ok" and not args.show_ok:
             continue
-        fail_count += 1
         status = result.status_code if result.status_code is not None else "N/A"
-        print(f"[FAIL] {result.url} [{result.method} {status}] {result.detail}")
+        label = f"[{result.state.upper()}]"
+        print(f"{label:<9} {result.url} [{result.method} {status}] {result.detail}")
 
     print()
-    print(f"Summary: total={len(results)} ok={ok_count} fail={fail_count}")
-    return 1 if fail_count else 0
+    print(
+        f"Summary: total={len(results)} ok={counts['ok']} "
+        f"blocked={counts['blocked']} dead={counts['dead']}"
+    )
+    return 1 if counts["dead"] else 0
 
 
 if __name__ == "__main__":
