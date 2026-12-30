@@ -231,6 +231,8 @@ ELKI is an open source (AGPLv3) data mining software written in Java. The focus 
 
 [**Python**] `Chaos Genius <https://github.com/chaos-genius/chaos_genius>`_\ : ML powered analytics engine for outlier/anomaly detection and root cause analysis. The repository is archived.
 
+[**Python**] `ts-detection <https://github.com/KereMath/ts-detection>`_\ : A pretrained detector for univariate time series that marks point and collective anomalies and mean, variance and trend shifts with their positions. It is trained on the BeTiSe benchmark.
+
 [**R**] `CRAN Task View: Anomaly Detection with R <https://cran.r-project.org/web/views/AnomalyDetection.html>`_\ : This CRAN task view contains a list of packages that can be used for anomaly detection with R.
 
 [**R**] `AnomalyDetection <https://github.com/twitter/AnomalyDetection>`_\ : AnomalyDetection is an open-source R package to detect anomalies which is robust, from a statistical standpoint, in the presence of seasonality and an underlying trend. The repository is archived.
@@ -278,6 +280,8 @@ ELKI is an open source (AGPLv3) data mining software written in Java. The focus 
 **Anomaly Detection Meta-Analysis Benchmarks**\ : https://ir.library.oregonstate.edu/concern/datasets/47429f155
 
 **Skoltech Anomaly Benchmark (SKAB)**\ : https://github.com/waico/skab
+
+**BeTiSe**\ : Synthetic univariate time series with labeled point and collective anomalies and mean, variance and trend shifts, with their generator: https://github.com/ismailguzel/betise
 
 
 ----

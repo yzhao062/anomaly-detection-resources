@@ -229,6 +229,8 @@ Explainable and Fine-Grained Safeguarding of LLM Multi-Agent Systems via Bi-Leve
 
 [**Python**] `Chaos Genius <https://github.com/chaos-genius/chaos_genius>`_：基于机器学习的异常检测与根因分析引擎。该仓库已归档。
 
+[**Python**] `ts-detection <https://github.com/KereMath/ts-detection>`_：面向单变量时间序列的预训练检测器，可标出点异常、集合异常以及均值、方差和趋势变化的位置。使用 BeTiSe 基准数据训练。
+
 [**R**] `CRAN Task View: Anomaly Detection with R <https://cran.r-project.org/web/views/AnomalyDetection.html>`_：整理了可用于异常检测的 R 语言软件包。
 
 [**R**] `AnomalyDetection <https://github.com/twitter/AnomalyDetection>`_：开源 R 软件包，在数据带有季节性和趋势时仍能稳健地检测异常。该仓库已归档。
@@ -276,6 +278,8 @@ Explainable and Fine-Grained Safeguarding of LLM Multi-Agent Systems via Bi-Leve
 **Anomaly Detection Meta-Analysis Benchmarks**\ : https://ir.library.oregonstate.edu/concern/datasets/47429f155
 
 **Skoltech Anomaly Benchmark (SKAB)**\ : https://github.com/waico/skab
+
+**BeTiSe**：带标注的合成单变量时间序列（点异常、集合异常以及均值、方差和趋势变化）及其生成器：https://github.com/ismailguzel/betise
 
 
 ----
