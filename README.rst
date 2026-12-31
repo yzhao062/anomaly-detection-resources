@@ -195,6 +195,7 @@ Explainable and Fine-Grained Safeguarding of LLM Multi-Agent Systems via Bi-Leve
 [**Python**] `Scikit-learn Novelty and Outlier Detection <http://scikit-learn.org/stable/modules/outlier_detection.html>`_. It supports some popular algorithms like LOF, Isolation Forest, and One-class SVM.
 
 [**Python**] `Scalable Unsupervised Outlier Detection (SUOD) <https://github.com/yzhao062/suod>`_\ : SUOD (Scalable Unsupervised Outlier Detection) is an acceleration framework for large-scale unsupervised outlier detector training and prediction, on top of PyOD.
+[**Python**] `fraud-eval <https://github.com/RishabhPande/fraud-eval>`_\ : Python toolkit for evaluating fraud detectors under selective and delayed labels, with counterfactual estimators, attack packs for LLM-based detectors, and cost per correct decision. MIT.
 
 [**Julia**] `OutlierDetection.jl <https://github.com/OutlierDetectionJL/OutlierDetection.jl>`_\ : OutlierDetection.jl is a Julia toolkit for detecting outlying objects, also known as anomalies.
 
